@@ -1,0 +1,100 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Stand-in for the author's demographic.sas7bdat: 60 deterministic rows with the same variable names. */
+5          libname project '.';
+NOTE: Libref PROJECT was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_b29a03a883f849928bfae54f368b9b75
+6          data project.demographic;
+7          	do ID = 1 to 60;
+8          		AGE = mod(ID*7, 85) + 1;
+9          		REGION = mod(ID, 8) + 1;
+10         		Q215P = mod(ID, 3);
+11         		if mod(ID, 11) = 0 then Q215P = .;
+12         		Q2P15 = mod(ID, 2);
+13         		Q2P13M1 = mod(ID, 4) + 1;
+14         		Q4P42 = (mod(ID, 9) = 0);
+15         		Q4P4A = (mod(ID, 13) = 0);
+16         		Q4P4B = .; Q4P4C = (mod(ID, 17) = 0); Q4P4D = .; Q4P4E = .; Q4P4F = (mod(ID, 19) = 0);
+17         		Q2P17 = mod(ID, 11) + 1;
+18         		if mod(ID, 7) = 0 then Q2P17 = .;
+19         		Q2P6 = mod(ID, 5);
+20         		Q4P3 = .;
+21         		if mod(ID, 3) ne 0 then Q4P3 = mod(ID, 2);
+22         		Q4P6 = .;
+23         		if Q4P3 ne 1 then Q4P6 = mod(ID, 24) + 1;
+24         		output;
+25         	end;
+26         run;
+
+NOTE: The data set PROJECT.DEMOGRAPHIC has 60 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+27
+28         *creating new dataset with variables retain for first business question;
+29         data project.limited;
+30         	set project.demographic (keep = ID Q215P Q2P15 Q2P13M1 AGE REGION Q4P42 Q4P4A Q4P4B Q4P4C Q4P4D Q4P4E Q4P4F);
+31         run;
+
+NOTE: There were 60 observations read from the data set PROJECT.DEMOGRAPHIC.
+NOTE: The data set PROJECT.LIMITED has 60 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+32
+33         *create new variables for disable;
+34         data project.limited_1;
+35         	set project.limited;
+36         	if Q4P42 = 1 then disable = 1;
+37         	else if Q4P4A = 1 then disable = 1;
+38         	else if Q4P4B = 1 then disable = 1;
+39         	else if Q4P4C = 1 then disable = 1;
+40         	else if Q4P4D = 1 then disable = 1;
+41         	else if Q4P4E = 1 then disable = 1;
+42         	else if Q4P4F = 1 then disable = 1;
+43         	else disable = 0;
+44         run;
+
+NOTE: There were 60 observations read from the data set PROJECT.LIMITED.
+NOTE: The data set PROJECT.LIMITED_1 has 60 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+45
+46         proc means data = project.limited nmiss n mode;
+47         run;
+NOTE: There were 60 observations read from the data set PROJECT.LIMITED.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+48
+49         title 'Distribution of people with disabilities';
+50         proc freq data = project.limited_1;
+51         	table disable;
+52         run;
+NOTE: There were 60 observations read from the data set PROJECT.LIMITED_1.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53
+54         proc gchart data = project.limited_1;
+55         	pie disable;
+56         run;
+NOTE: PROCEDURE GCHART used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+

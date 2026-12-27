@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_age_region_distribution",
+  "source_file": "sas_project_code.sas",
+  "source_blob_sha": "0e4563bc4a972a71089e5c3dd3b7a130074c846b",
+  "source_commit": "c1150bbb7630708b44f06b147604185e7df97bab",
+  "notes": "Steps copied unmodified from the author's script; libname replaced by a 60-row deterministic stand-in for demographic.sas7bdat."
+}

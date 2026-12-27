@@ -1,0 +1,33 @@
+                                                   The Jenner System               06:52 Sunday, December 27, 2026     1
+
+                                                  The MEANS Procedure
+
+                                                        N
+                                         Variable    Miss     N            Mode
+                                         --------------------------------------
+                                         ID             0    60               .
+                                         AGE            0    60               .
+                                         REGION         0    60       2.0000000
+                                         Q215P          5    55       0.0000000
+                                         Q2P15          0    60       0.0000000
+                                         Q2P13M1        0    60       1.0000000
+                                         Q4P42          0    60       0.0000000
+                                         Q4P4A          0    60       0.0000000
+                                         Q4P4B         60     0               .
+                                         Q4P4C          0    60       0.0000000
+                                         Q4P4D         60     0               .
+                                         Q4P4E         60     0               .
+                                         Q4P4F          0    60       0.0000000
+                                         --------------------------------------
+
+
+                                        Distribution of people with disabilities                                       2
+                                                                                   06:52 Sunday, December 27, 2026
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                              disable    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                                    0          44       73.33            44        73.33
+                                    1          16       26.67            60       100.00

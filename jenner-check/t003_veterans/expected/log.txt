@@ -1,0 +1,143 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Stand-in for the author's demographic.sas7bdat: 60 deterministic rows with the same variable names. */
+5          libname project '.';
+NOTE: Libref PROJECT was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_9db7dd81f217481c9e3abce0643d0004
+6          data project.demographic;
+7          	do ID = 1 to 60;
+8          		AGE = mod(ID*7, 85) + 1;
+9          		REGION = mod(ID, 8) + 1;
+10         		Q215P = mod(ID, 3);
+11         		if mod(ID, 11) = 0 then Q215P = .;
+12         		Q2P15 = mod(ID, 2);
+13         		Q2P13M1 = mod(ID, 4) + 1;
+14         		Q4P42 = (mod(ID, 9) = 0);
+15         		Q4P4A = (mod(ID, 13) = 0);
+16         		Q4P4B = .; Q4P4C = (mod(ID, 17) = 0); Q4P4D = .; Q4P4E = .; Q4P4F = (mod(ID, 19) = 0);
+17         		Q2P17 = mod(ID, 11) + 1;
+18         		if mod(ID, 7) = 0 then Q2P17 = .;
+19         		Q2P6 = mod(ID, 5);
+20         		Q4P3 = .;
+21         		if mod(ID, 3) ne 0 then Q4P3 = mod(ID, 2);
+22         		Q4P6 = .;
+23         		if Q4P3 ne 1 then Q4P6 = mod(ID, 24) + 1;
+24         		output;
+25         	end;
+26         run;
+
+NOTE: The data set PROJECT.DEMOGRAPHIC has 60 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+27
+28         data project.limited;
+29         	set project.demographic (keep = ID Q215P Q2P15 Q2P13M1 AGE REGION Q4P42 Q4P4A Q4P4B Q4P4C Q4P4D Q4P4E Q4P4F);
+30         run;
+
+NOTE: There were 60 observations read from the data set PROJECT.DEMOGRAPHIC.
+NOTE: The data set PROJECT.LIMITED has 60 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+31
+32         data project.limited_1;
+33         	set project.limited;
+34         	if Q4P42 = 1 then disable = 1;
+35         	else if Q4P4A = 1 then disable = 1;
+36         	else if Q4P4B = 1 then disable = 1;
+37         	else if Q4P4C = 1 then disable = 1;
+38         	else if Q4P4D = 1 then disable = 1;
+39         	else if Q4P4E = 1 then disable = 1;
+40         	else if Q4P4F = 1 then disable = 1;
+41         	else disable = 0;
+42         run;
+
+NOTE: There were 60 observations read from the data set PROJECT.LIMITED.
+NOTE: The data set PROJECT.LIMITED_1 has 60 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+43
+44         data project.limited_2;
+45         	set project.limited_1;
+46         	if Q215P = . then served = 'N/A';
+47         	else served = Q215P;
+48         run;
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      47:16
+
+NOTE: There were 60 observations read from the data set PROJECT.LIMITED_1.
+NOTE: The data set PROJECT.LIMITED_2 has 60 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+49
+50         title 'Person served in US Army';
+51         proc freq data = project.limited_2;
+52         	table served;
+53         run;
+NOTE: There were 60 observations read from the data set PROJECT.LIMITED_2.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+54
+55         *** Create new column to make sure person is a veteran not serving anymore;
+56
+57         data project.veteran_data;
+58         	set project.limited_2;
+59         	if Q215P = 1 and Q2P15 = 0 then veteran = 1;
+60         	else veteran = 0;
+61         run;
+
+NOTE: There were 60 observations read from the data set PROJECT.LIMITED_2.
+NOTE: The data set PROJECT.VETERAN_DATA has 60 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+62
+63         proc univariate data = project.veteran_data;
+64         	var age;
+65         run;
+NOTE: There were 60 observations read from the data set PROJECT.VETERAN_DATA.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+66
+67         proc sgplot data = project.veteran_data;
+68         	vbox age / group = veteran;
+69         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+70
+71         title 'Percentage of veteran that have disabilities';
+72         proc freq data = project.veteran_data;
+73         	table veteran * disable;
+74         run;
+NOTE: There were 60 observations read from the data set PROJECT.VETERAN_DATA.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

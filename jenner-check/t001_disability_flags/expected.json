@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-27T06:53:06.902919Z",
+  "_captured_run_id": "r_b29a03a883f849928bfae54f368b9b75",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set PROJECT.DEMOGRAPHIC has 60 observations and 17 variables.",
+    "NOTE: There were 60 observations read from the data set PROJECT.DEMOGRAPHIC.",
+    "NOTE: The data set PROJECT.LIMITED has 60 observations and 13 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

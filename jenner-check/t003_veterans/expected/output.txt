@@ -1,0 +1,103 @@
+                                                Person served in US Army           06:52 Sunday, December 27, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              served    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                                0             19       31.67            19        31.67
+                                1             18       30.00            37        61.67
+                                2             18       30.00            55        91.67
+                              N/A              5        8.33            60       100.00
+
+                                                Person served in US Army           06:52 Sunday, December 27, 2026     2
+
+                                                The UNIVARIATE Procedure
+                                                     Variable:  AGE
+
+                                                        Moments
+
+                            N                          60    Sum Weights                 60
+                            Mean                     44.5    Sum Observations          2670
+                            Std Deviation      24.4099868    Variance            595.847458
+                            Skewness                    0    Kurtosis            -1.2085335
+                            Uncorrected SS         153970    Corrected SS             35155
+                            Coeff Variation     54.853903    Std Error Mean      3.15131575
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     44.50000     Std Deviation           24.40999
+                                 Median   44.50000     Variance               595.84746
+                                 Mode       .          Range                   81.00000
+                                                       Interquartile Range     42.00000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  14.12109    Pr > |t|    <.0001
+                                    Sign           M        30    Pr >= |M|   <.0001
+                                    Signed Rank    S       915    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max          85.0
+                                                 99%               85.0
+                                                 95%               82.5
+                                                 90%               77.5
+                                                 75% Q3            65.5
+                                                 50% Median        44.5
+                                                 25% Q1            23.5
+                                                 10%               11.5
+                                                 5%                 6.5
+                                                 1%                 4.0
+                                                 0% Min             4.0
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                              4       49           81       60
+                                              5       37           82       48
+                                              6       25           83       36
+                                              7       13           84       24
+                                              8        1           85       12
+
+
+                                      Percentage of veteran that have disabilities                                     3
+                                                                                   06:52 Sunday, December 27, 2026
+
+                                                   The FREQ Procedure
+
+                                              Table of veteran by disable
+
+                                          veteran     disable
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     37 |     14 |     51
+                                                   |  61.67 |  23.33 |  85.00
+                                                   |  72.55 |  27.45 |
+                                                   |  84.09 |  87.50 |
+                                          ---------+--------+--------+
+                                                 1 |      7 |      2 |      9
+                                                   |  11.67 |   3.33 |  15.00
+                                                   |  77.78 |  22.22 |
+                                                   |  15.91 |  12.50 |
+                                          ---------+--------+--------+
+                                          Total          44       16       60
+                                                      73.33    26.67   100.00
+

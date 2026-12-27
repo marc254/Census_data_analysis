@@ -1,0 +1,139 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Stand-in for the author's demographic.sas7bdat: 60 deterministic rows with the same variable names. */
+5          libname project '.';
+NOTE: Libref PROJECT was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_a7a88410072f40a682b7342f27c5ff43
+6          data project.demographic;
+7          	do ID = 1 to 60;
+8          		AGE = mod(ID*7, 85) + 1;
+9          		REGION = mod(ID, 8) + 1;
+10         		Q215P = mod(ID, 3);
+11         		if mod(ID, 11) = 0 then Q215P = .;
+12         		Q2P15 = mod(ID, 2);
+13         		Q2P13M1 = mod(ID, 4) + 1;
+14         		Q4P42 = (mod(ID, 9) = 0);
+15         		Q4P4A = (mod(ID, 13) = 0);
+16         		Q4P4B = .; Q4P4C = (mod(ID, 17) = 0); Q4P4D = .; Q4P4E = .; Q4P4F = (mod(ID, 19) = 0);
+17         		Q2P17 = mod(ID, 11) + 1;
+18         		if mod(ID, 7) = 0 then Q2P17 = .;
+19         		Q2P6 = mod(ID, 5);
+20         		Q4P3 = .;
+21         		if mod(ID, 3) ne 0 then Q4P3 = mod(ID, 2);
+22         		Q4P6 = .;
+23         		if Q4P3 ne 1 then Q4P6 = mod(ID, 24) + 1;
+24         		output;
+25         	end;
+26         run;
+
+NOTE: The data set PROJECT.DEMOGRAPHIC has 60 observations and 17 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+27
+28         data project.limited;
+29         	set project.demographic (keep = ID Q215P Q2P15 Q2P13M1 AGE REGION Q4P42 Q4P4A Q4P4B Q4P4C Q4P4D Q4P4E Q4P4F);
+30         run;
+
+NOTE: There were 60 observations read from the data set PROJECT.DEMOGRAPHIC.
+NOTE: The data set PROJECT.LIMITED has 60 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+31
+32         *creating format for age variable;
+33         proc format;
+34         	value agegrp .			= 'N/A'
+35         				 Low - 13 	= 'Kid'
+36         				 14 - 17	= 'Youth'
+37         				 18 - 29	= 'Young Adult'
+38         				 30 - 64	= 'Adult'
+39         				 65 - High	= 'Senior';
+40         run;
+NOTE: Format AGEGRP has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41
+42         title 'Distribution of people by age group';
+43         proc freq data = project.limited;
+44         	table AGE;
+45         	format AGE agegrp.;
+46         run;
+NOTE: There were 60 observations read from the data set PROJECT.LIMITED.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+47
+48         proc sgplot data = project.limited;
+49         	vbar AGE;
+50         	format AGE agegrp.;
+51         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+52
+53         proc sgplot data = project.limited;
+54         	histogram AGE;
+55         	density AGE;
+56         run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+57
+58         proc format;
+59         	value regionfmt 1 = 'North Puget'
+60         					2 = 'West Balance'
+61         					3 = 'King'
+62         					4 = 'Other Puget Metro'
+63         					5 = 'Clark'
+64         					6 = 'East Balance'
+65         					7 = 'Spokane'
+66         					8 = 'Tri-cities';
+67         run;
+NOTE: Format REGIONFMT has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+68
+69         title 'Distribution of people by region';
+70         proc freq data = project.limited;
+71         	table region;
+72         	format region regionfmt.;
+73         run;
+NOTE: There were 60 observations read from the data set PROJECT.LIMITED.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+74
+75         proc sgplot data = project.limited;
+76         	vbar region;
+77         	format region regionfmt.;
+78         run;
+NOTE: Listing image output written to ./ods_output/sgplot2.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
